@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Proposta AIOS CRM × Omine Clínica — atendimento multicanal, API oficial WhatsApp, IA 24/7 e módulo AIOS Clinics." />
-<title>AIOS × Omine Clínica — Proposta de Implementação</title>
+<meta name="description" content="Proposta AIOS CRM × Omine Centro Médico — atendimento multicanal, API oficial WhatsApp, IA 24/7 e módulo AIOS Clinics." />
+<title>AIOS × Omine Centro Médico — Proposta de Implementação</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1221,6 +1221,349 @@
     .reveal, .scale-in { opacity: 1; transform: none; }
     .marquee-track { animation: none; }
   }
+
+  /* ===== Omine dark logo treatment ===== */
+  .logo-omine { background: #0F1A30; }
+  .nav-logo[data-omine] { background: #0F1A30; }
+  .nav-logo[data-omine] img { width: 80%; height: 80%; }
+
+  /* ===== Tools section ===== */
+  .tools-section {
+    background: var(--canvas);
+    position: relative;
+    overflow: hidden;
+  }
+  .tools-section::before {
+    content: "";
+    position: absolute;
+    top: -10%; right: -20%;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(106, 41, 217, 0.07), transparent 60%);
+    filter: blur(60px);
+    pointer-events: none;
+  }
+  .tools-grid {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 1.5rem;
+  }
+  .tools-grid + .tools-grid { margin-top: 1.5rem; grid-template-columns: 5fr 7fr; }
+  @media (max-width: 900px) {
+    .tools-grid, .tools-grid + .tools-grid { grid-template-columns: 1fr; }
+  }
+  .tool-card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    padding: clamp(1.75rem, 2.6vw, 2.5rem);
+    min-height: 320px;
+    overflow: hidden;
+    transition: transform 0.5s var(--ease-out), border-color 0.3s, box-shadow 0.3s;
+    display: flex; flex-direction: column;
+  }
+  .tool-card:hover { transform: translateY(-4px); border-color: var(--line-strong); box-shadow: var(--shadow-whisper); }
+  .tool-card .tool-num {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--stone);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.875rem;
+  }
+  .tool-card h3 {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(1.25rem, 1.9vw, 1.625rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.75rem;
+    max-width: 18em;
+  }
+  .tool-card .tool-desc {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--stone);
+    max-width: 32em;
+    margin: 0;
+  }
+  .tool-visual {
+    margin-top: auto;
+    padding-top: 2rem;
+    position: relative;
+    min-height: 140px;
+  }
+
+  /* Etiquetas visual */
+  .v-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .v-tags .vtag {
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    border: 1px solid var(--line);
+    background: var(--sepia);
+    color: var(--ink);
+    animation: tagFloat 6s ease-in-out infinite;
+    will-change: transform;
+  }
+  .v-tags .vtag:nth-child(1) { animation-delay: 0s; }
+  .v-tags .vtag:nth-child(2) { animation-delay: 0.4s; background: rgba(47, 93, 79, 0.12); color: var(--accent-strong); border-color: rgba(47, 93, 79, 0.25); }
+  .v-tags .vtag:nth-child(3) { animation-delay: 0.8s; }
+  .v-tags .vtag:nth-child(4) { animation-delay: 1.2s; background: var(--amber-soft); color: #8B5E29; border-color: rgba(198, 138, 74, 0.3); }
+  .v-tags .vtag:nth-child(5) { animation-delay: 1.6s; }
+  .v-tags .vtag:nth-child(6) { animation-delay: 2.0s; background: rgba(106, 41, 217, 0.1); color: var(--aios-purple); border-color: rgba(106, 41, 217, 0.25); }
+  .v-tags .vtag:nth-child(7) { animation-delay: 2.4s; }
+  .v-tags .vtag:nth-child(8) { animation-delay: 2.8s; background: rgba(64, 121, 243, 0.1); color: var(--aios-blue); border-color: rgba(64, 121, 243, 0.25); }
+  @keyframes tagFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  /* Distribuição leads visual */
+  .v-dist {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1rem;
+    align-items: center;
+  }
+  .v-dist .source {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    background: var(--grad-aios);
+    color: var(--canvas);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: var(--display);
+    font-weight: 500;
+    box-shadow: 0 12px 28px -12px rgba(106, 41, 217, 0.5);
+  }
+  .v-dist .lines {
+    display: flex; flex-direction: column; gap: 8px;
+    position: relative;
+  }
+  .v-dist .lines::before, .v-dist .lines::after {
+    content: "";
+    position: absolute;
+    left: -4px; right: -4px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
+  }
+  .v-dist .lines::before { top: 25%; }
+  .v-dist .lines::after { bottom: 25%; }
+  .v-dist .lines .line {
+    height: 2px;
+    background: linear-gradient(90deg, var(--aios-magenta), var(--aios-blue));
+    border-radius: 1px;
+    opacity: 0.35;
+    animation: dataFlow 2.4s var(--ease-out) infinite;
+  }
+  .v-dist .lines .line:nth-child(1) { width: 100%; }
+  .v-dist .lines .line:nth-child(2) { width: 80%; animation-delay: 0.3s; }
+  .v-dist .lines .line:nth-child(3) { width: 92%; animation-delay: 0.6s; }
+  @keyframes dataFlow {
+    0%, 100% { opacity: 0.25; }
+    50% { opacity: 0.7; }
+  }
+  .v-dist .agents {
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .v-dist .agent {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--sepia);
+    border: 2px solid var(--surface);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: var(--display);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .v-dist .agent.busy { background: var(--ink); color: var(--canvas); position: relative; }
+  .v-dist .agent.busy::after {
+    content: ""; position: absolute; bottom: -2px; right: -2px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--aios-magenta);
+    border: 2px solid var(--surface);
+  }
+  .v-dist .agent.free::after {
+    content: ""; position: absolute; bottom: -2px; right: -2px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--surface);
+  }
+  .v-dist .agent.free { background: var(--canvas); }
+
+  /* Tracking Meta + Google */
+  .v-track {
+    display: flex; gap: 0.875rem; flex-wrap: wrap;
+  }
+  .v-track .src-pill {
+    padding: 0.875rem 1.125rem;
+    border-radius: var(--radius);
+    background: var(--sepia);
+    border: 1px solid var(--line);
+    display: inline-flex; flex-direction: column;
+    gap: 0.4rem;
+    min-width: 140px;
+    transition: transform 0.3s var(--ease-out);
+  }
+  .tool-card:hover .v-track .src-pill { transform: translateY(-2px); }
+  .v-track .src-pill .nm { font-weight: 500; font-size: 0.875rem; }
+  .v-track .src-pill .ev { font-family: var(--mono); font-size: 0.75rem; color: var(--stone); }
+  .v-track .src-pill .br {
+    width: 22px; height: 22px; border-radius: 6px;
+    background: var(--ink);
+    color: var(--canvas);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+  .v-track .meta .br { background: linear-gradient(135deg, #0866FF, #C4499D); }
+  .v-track .google .br { background: linear-gradient(135deg, #4285F4, #EA4335 50%, #FBBC04 75%, #34A853); color: #fff; font-weight: 700; }
+
+  /* IA personalizada */
+  .v-ia {
+    position: relative;
+    height: 140px;
+  }
+  .v-ia .doc {
+    position: absolute;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 0.625rem 0.875rem;
+    font-size: 0.75rem;
+    box-shadow: var(--shadow-whisper);
+    min-width: 160px;
+  }
+  .v-ia .doc::before {
+    content: "";
+    display: block;
+    width: 24px; height: 3px;
+    background: var(--grad-aios);
+    border-radius: 2px;
+    margin-bottom: 0.5rem;
+  }
+  .v-ia .doc.d1 { top: 0; left: 0; transform: rotate(-3deg); }
+  .v-ia .doc.d2 { top: 18px; left: 70px; transform: rotate(2deg); z-index: 2; }
+  .v-ia .doc.d3 { top: 46px; left: 30px; transform: rotate(-1deg); z-index: 3; }
+  .v-ia .brain {
+    position: absolute;
+    right: 0; top: 30px;
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: var(--grad-aios);
+    box-shadow: 0 20px 40px -12px rgba(233, 28, 142, 0.4), 0 0 60px -10px rgba(106, 41, 217, 0.5);
+    display: inline-flex; align-items: center; justify-content: center;
+    color: var(--canvas);
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 0.875rem;
+    animation: pulseRing 3s ease-in-out infinite;
+  }
+  .v-ia .brain::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 1px solid rgba(233, 28, 142, 0.35);
+    animation: ringExpand 3s ease-out infinite;
+  }
+  @keyframes pulseRing {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+  }
+  @keyframes ringExpand {
+    0% { transform: scale(0.95); opacity: 0.7; }
+    100% { transform: scale(1.3); opacity: 0; }
+  }
+  .v-ia .arrow-line {
+    position: absolute;
+    left: 130px; top: 60px;
+    width: 60px; height: 1px;
+    background: linear-gradient(90deg, var(--line-strong), var(--aios-purple));
+  }
+  .v-ia .arrow-line::after {
+    content: "→";
+    position: absolute;
+    right: -8px; top: -8px;
+    font-size: 0.75rem;
+    color: var(--aios-purple);
+  }
+
+  /* ===== Reports section ===== */
+  .reports-section {
+    background: var(--sepia);
+    position: relative;
+    overflow: hidden;
+  }
+  .reports-section::before {
+    content: "";
+    position: absolute;
+    bottom: -10%; left: -15%;
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(233, 28, 142, 0.08), transparent 60%);
+    filter: blur(60px);
+    pointer-events: none;
+  }
+  .reports-stage {
+    position: relative;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    min-height: 600px;
+  }
+  .report-card {
+    position: absolute;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-float);
+    transition: transform 0.5s var(--ease-out);
+  }
+  .report-card:hover { transform: scale(1.03) rotate(0deg) !important; z-index: 10; }
+  .report-card img { display: block; width: 100%; height: auto; }
+
+  .r-volume { top: 0; left: 0; width: 48%; transform: rotate(-2deg); z-index: 3; }
+  .r-canais { top: 6%; right: 0; width: 38%; transform: rotate(3deg); z-index: 4; }
+  .r-numeros { top: 36%; left: 22%; width: 50%; transform: rotate(-1deg); z-index: 5; }
+  .r-espera { bottom: 4%; right: 4%; width: 42%; transform: rotate(2deg); z-index: 6; }
+  .r-capacidade { bottom: 0; left: 0; width: 36%; transform: rotate(-3deg); z-index: 7; }
+
+  .report-stat-strip {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    padding-top: clamp(1.5rem, 3vw, 2rem);
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+  @media (max-width: 760px) {
+    .reports-stage { min-height: 0; padding-block: 0; }
+    .report-card { position: relative; width: 100%; left: 0; right: 0; top: 0; bottom: 0; transform: none !important; margin-bottom: 1rem; }
+    .report-stat-strip { grid-template-columns: repeat(2, 1fr); }
+  }
+  .report-stat .n {
+    font-family: var(--display);
+    font-weight: 450;
+    font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    display: block;
+  }
+  .report-stat .n.grad {
+    background: var(--grad-aios);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .report-stat .l {
+    font-size: 0.75rem;
+    color: var(--stone);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 0.5rem;
+  }
 </style>
 </head>
 <body>
@@ -1230,7 +1573,7 @@
     <div class="nav-brand">
       <span class="nav-logo"><img src="assets/aios-logo.png" alt="AIOS" /></span>
       <span class="nav-cross">×</span>
-      <span class="nav-logo"><img src="assets/omine-logo.jpg" alt="Omine Clínica" /></span>
+      <span class="nav-logo" data-omine><img src="assets/omine-logo.jpg" alt="Omine Centro Médico" /></span>
       <span class="eyebrow" style="color:rgba(250,247,242,0.55); margin-left:0.5rem;">Proposta · Maio 2026</span>
     </div>
     <ul>
@@ -1424,6 +1767,99 @@
         <h3 class="ttl">Mensagem disparada</h3>
         <p class="ds">Template aprovado sai via API oficial em segundos, com a variável correta.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- FERRAMENTAS -->
+<section id="ferramentas" class="tools-section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow eyebrow-dot reveal">Ferramentas que entram no pacote</span>
+        <h2 class="display reveal" data-delay="1" style="margin-top:0.75rem">Não é só o WhatsApp.<br/>É a operação <span class="italic grad">inteira</span>.</h2>
+      </div>
+      <p class="body-lg reveal" data-delay="2">
+        Etiquetas, distribuição de leads, rastreamento de origem, IA treinada na sua base. Funcionalidades que separam um CRM genérico de uma plataforma desenhada pra clínica.
+      </p>
+    </div>
+
+    <div class="tools-grid">
+      <article class="tool-card scale-in">
+        <span class="tool-num">01 · Etiquetas</span>
+        <h3>Etiquetas dinâmicas que viajam com a paciente.</h3>
+        <p class="tool-desc">Especialidade, faixa etária, plano, status, último procedimento, origem da campanha. Cada paciente carrega o contexto que importa pra próxima conversa, automação ou campanha.</p>
+        <div class="tool-visual">
+          <div class="v-tags">
+            <span class="vtag">Oftalmo</span>
+            <span class="vtag">Retorno 6m</span>
+            <span class="vtag">Particular</span>
+            <span class="vtag">Sem retorno</span>
+            <span class="vtag">+45 anos</span>
+            <span class="vtag">Mapeamento</span>
+            <span class="vtag">Lead Meta</span>
+            <span class="vtag">VIP</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="tool-card scale-in">
+        <span class="tool-num">02 · Distribuição</span>
+        <h3>Distribuição automática por carga e especialidade.</h3>
+        <p class="tool-desc">Cada lead novo cai na mesa certa. Cardio pra quem entende de cardio. Operadora ocupada não recebe mais — a próxima da fila assume.</p>
+        <div class="tool-visual">
+          <div class="v-dist">
+            <div class="source">L</div>
+            <div class="lines">
+              <div class="line"></div>
+              <div class="line"></div>
+              <div class="line"></div>
+            </div>
+            <div class="agents">
+              <span class="agent busy">M</span>
+              <span class="agent free">G</span>
+              <span class="agent free">A</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="tools-grid">
+      <article class="tool-card scale-in">
+        <span class="tool-num">03 · Rastreamento</span>
+        <h3>Cada lead com origem do Meta e Google Ads rastreada.</h3>
+        <p class="tool-desc">Sabe exatamente qual anúncio do Meta ou do Google Ads trouxe a conversa que virou consulta. ROI de campanha sai pronto no relatório — não precisa exportar planilha pra entender o que funciona.</p>
+        <div class="tool-visual">
+          <div class="v-track">
+            <div class="src-pill meta">
+              <span class="br">M</span>
+              <span class="nm">Meta Ads</span>
+              <span class="ev">Click ID · UTM · Audience</span>
+            </div>
+            <div class="src-pill google">
+              <span class="br">G</span>
+              <span class="nm">Google Ads</span>
+              <span class="ev">GCLID · Keyword · Campaign</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tool-card scale-in">
+        <span class="tool-num">04 · IA personalizada</span>
+        <h3>IA treinada na base de conhecimento da clínica.</h3>
+        <p class="tool-desc">Manual interno, FAQs, valores, escalas dos profissionais, regras de convenção. Tudo entra na base de conhecimento e o agente responde com o tom da clínica, não com a voz padrão de chatbot.</p>
+        <div class="tool-visual">
+          <div class="v-ia">
+            <div class="doc d1">Manual da clínica</div>
+            <div class="doc d2">Valores e convênios</div>
+            <div class="doc d3">Escala dos médicos</div>
+            <div class="arrow-line"></div>
+            <div class="brain">IA</div>
+          </div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -1651,6 +2087,58 @@
             <div class="display" style="font-size:1.75rem; font-weight:500; background:var(--grad-aios); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent">9%</div>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATORIOS -->
+<section id="relatorios" class="reports-section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow eyebrow-dot reveal">Relatórios em tempo real</span>
+        <h2 class="display reveal" data-delay="1" style="margin-top:0.75rem">A operação inteira<br/>em <span class="italic grad">números vivos</span>.</h2>
+      </div>
+      <p class="body-lg reveal" data-delay="2">
+        Volume diário por hora, atendimento por canal, tempo médio de espera, capacidade da equipe, funil de conversão. Painéis configuráveis por unidade, equipe e período. A diretoria abre o navegador e entende a operação em 30 segundos.
+      </p>
+    </div>
+
+    <div class="reports-stage scale-in">
+      <div class="report-card r-volume parallax" data-depth="0.06">
+        <img src="assets/grafico-volume.png" alt="Volume diário de atendimentos por hora" />
+      </div>
+      <div class="report-card r-canais parallax" data-depth="0.1">
+        <img src="assets/grafico-canais.png" alt="Atendimentos por canal" />
+      </div>
+      <div class="report-card r-numeros parallax" data-depth="0.04">
+        <img src="assets/grafico-numeros.png" alt="Indicadores principais — Pendentes, Novos, Concluídos" />
+      </div>
+      <div class="report-card r-espera parallax" data-depth="0.12">
+        <img src="assets/grafico-espera.png" alt="Tempo médio de espera" />
+      </div>
+      <div class="report-card r-capacidade parallax" data-depth="0.08">
+        <img src="assets/grafico-capacidade.png" alt="Capacidade de atendimento — novos vs concluídos" />
+      </div>
+    </div>
+
+    <div class="report-stat-strip">
+      <div class="report-stat reveal">
+        <span class="n grad mono">1.826</span>
+        <span class="l">Atendimentos no período</span>
+      </div>
+      <div class="report-stat reveal" data-delay="1">
+        <span class="n mono">09:00h</span>
+        <span class="l">Pico diário de demanda</span>
+      </div>
+      <div class="report-stat reveal" data-delay="2">
+        <span class="n mono">12m 9s</span>
+        <span class="l">Tempo médio de espera</span>
+      </div>
+      <div class="report-stat reveal" data-delay="3">
+        <span class="n grad mono">471/dia</span>
+        <span class="l">Capacidade média da equipe</span>
       </div>
     </div>
   </div>
